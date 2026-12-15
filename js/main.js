@@ -263,18 +263,22 @@ function renderPublications(page) {
     .slice(start, start + PUBS_PER_PAGE)
     .map(
       (pub) => `
-      <div class="entry-card">
-        <div class="mb-2"><span class="tag ${tagClass(pub.tag)}">${pub.tag}</span></div>
-        <h4 class="font-semibold leading-snug">
-          <a href="${pub.link}" target="_blank" rel="noopener" class="text-accent hover:underline">${pub.title}</a>
-        </h4>
-        <p class="mt-1.5 text-sm text-base-700 leading-relaxed">${pub.authors}</p>
-        ${pub.note ? `<p class="mt-1 text-xs italic text-base-600">${pub.note}</p>` : ""}
-        <a href="${pub.pdf}" target="_blank" rel="noopener"
-           class="mt-3 inline-flex items-center gap-1 rounded-full border border-accent/70 bg-accent/10 px-3 py-0.5 text-xs font-semibold text-accent hover:bg-accent hover:text-base-50 transition">
-          <svg class="icon h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
-          PDF
-        </a>
+      <div class="entry-card md:grid md:grid-cols-[1fr_auto] md:gap-x-10">
+        <div>
+          <h4 class="font-semibold leading-snug">
+            ${pub.link ? `<a href="${pub.link}" target="_blank" rel="noopener" class="text-accent hover:underline">${pub.title}</a>` : pub.title}
+          </h4>
+          <p class="mt-1.5 text-sm text-base-700 leading-relaxed">${pub.authors}</p>
+          ${pub.note ? `<p class="mt-1 text-xs italic text-base-600">${pub.note}</p>` : ""}
+        </div>
+        <div class="mt-3 flex items-center gap-2 md:mt-0.5 md:flex-col md:items-end">
+          <span class="tag ${tagClass(pub.tag)}">${pub.tag}</span>
+          ${pub.pdf ? `<a href="${pub.pdf}" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1 rounded-full border border-accent/70 bg-accent/10 px-3 py-0.5 text-xs font-semibold text-accent hover:bg-accent hover:text-base-50 transition">
+            <svg class="icon h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+            PDF
+          </a>` : ""}
+        </div>
       </div>`
     )
     .join("");

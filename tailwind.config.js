@@ -24,7 +24,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Newsreader", "ui-serif", "Georgia", "serif"],
+        serif: ["Playfair Display", "ui-serif", "Georgia", "serif"],
       },
       fontSize: {
         base: "1.125rem",

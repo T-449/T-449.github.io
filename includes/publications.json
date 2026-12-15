@@ -7,7 +7,14 @@
     "pdf": "/files/publications/kaer.pdf",
     "note": "Under submission."
   },
-
+  {
+    "authors": "<b>T. Mallick</b>, A. Kundu, R. Kompella, and C. Nita-Rotaru (2026)",
+    "tag": "ACM SACMAT 2026",
+    "title": "Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms",
+    "link": "https://dl.acm.org/doi/10.1145/3750555.3811889",
+    "pdf": "/files/publications/PQ_classification.pdf",
+    "note": ""
+  },
   {
     "authors": "E. Rose, <b>T. Mallick</b>, M. Laws, C. Nita-Rotaru, and A. Oprea (2026)",
     "tag": "arXiv",
@@ -16,7 +23,6 @@
     "pdf": "/files/publications/apwa.pdf",
     "note": "Under submission."
   },
-  
   {
     "authors": "S. Avizeh, <b>T. Mallick</b>, A. Oprea, C. Nita-Rotaru, and R. Safavi-Naini (2026)",
     "tag": "arXiv",
@@ -25,35 +31,22 @@
     "pdf": "/files/publications/magiQ.pdf",
     "note": "Under submission."
   },
-
   {
-    "authors": "E. Li, <b>T. Mallick</b>, E. Rose, W. Robertson, A. Oprea, and C. Nita‑Rotaru (2025)",
+    "authors": "E. Li*, <b>T. Mallick</b>*, E. Rose*, W. Robertson, A. Oprea, and C. Nita-Rotaru (2026)",
     "tag": "NDSS 2026",
     "title": "ACE: A Security Architecture for LLM-Integrated App Systems",
     "link": "https://www.ndss-symposium.org/ndss-paper/ace-a-security-architecture-for-llm-integrated-app-systems/",
     "pdf": "/files/publications/ACE.pdf",
-    "note": ""
+    "note": "* Equal contribution."
   },
-
   {
-  "authors": "<b>T. Mallick</b>, M. Zeldin, M. Cenk, and C. Nita-Rotaru (2025)",
-  "tag": "arXiv",
-  "title": "Quantum Disruption: An SOK of How Post-Quantum Attackers Reshape Blockchain Security and Performance",
-  "link": "https://arxiv.org/abs/2512.13333",
-  "pdf": "/files/publications/Blockchain_sok.pdf",
-  "note": "Under submission."
+    "authors": "<b>T. Mallick</b>, M. Zeldin, M. Cenk, and C. Nita-Rotaru (2025)",
+    "tag": "arXiv",
+    "title": "Quantum Disruption: An SoK of How Post-Quantum Attackers Reshape Blockchain Security and Performance",
+    "link": "https://arxiv.org/abs/2512.13333",
+    "pdf": "/files/publications/Blockchain_sok.pdf",
+    "note": "Under submission."
   },
-
-
-  {
-    "authors": "<b>T. Mallick</b>, C. Nita-Rotaru, A. Kundu, and R. Kompella (2025)",
-    "tag": "ACM SACMAT 2026",
-    "title": "Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms",
-    "link": "https://arxiv.org/abs/2503.17830",
-    "pdf": "/files/publications/PQ_classification.pdf",
-    "note": ""
-  },
-
   {
     "authors": "A. Ali, M. Islam, <b>T. Mallick</b>, M. S. Islam, S. Sakib, M. S. Hossain, and Y.-D. Lin (2024)",
     "tag": "Computer Communications",
@@ -62,7 +55,6 @@
     "pdf": "/files/publications/3GPP_Journal.pdf",
     "note": ""
   },
-
   {
     "authors": "A. Ali, <b>T. Mallick</b>, S. Sakib, M. S. Hossain, and Y.-D. Lin (2022)",
     "tag": "IEEE ICC",

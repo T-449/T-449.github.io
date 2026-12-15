@@ -84,47 +84,14 @@
   box-shadow: 0 0 0 3px rgba(122, 176, 255, 0.22);
 }
 
-/* ─── Cards (used for News/Talks/Spotlight/Publications entries) ─── */
+/* ─── List entries (News/Talks/Spotlight/Publications) ─── */
 .entry-card {
-  position: relative;
-  border-radius: 1rem;
-  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
-.entry-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1rem;
-  bottom: 1rem;
-  width: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(to bottom, #4c93ff, rgba(76, 147, 255, 0.2));
-  opacity: 0.85;
-}
-/* No left accent bar inside Publications — keep cards clean */
-#publications .entry-card::before { display: none; }
-#publications .entry-card { padding-left: 1.5rem; }
-/* Hover lift only on devices with a real pointer, so taps don't leave cards stuck "lifted". */
-@media (hover: hover) {
-  .entry-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(76, 147, 255, 0.35);
-    box-shadow: 0 12px 32px -12px rgba(76, 147, 255, 0.25), 0 2px 4px rgba(15, 23, 42, 0.05);
-  }
-  .dark .entry-card:hover {
-    border-color: rgba(122, 176, 255, 0.4);
-    box-shadow: 0 16px 36px -12px rgba(76, 147, 255, 0.3), 0 2px 4px rgba(0, 0, 0, 0.45);
-  }
-}
-.dark .entry-card {
-  background: rgba(20, 30, 46, 0.55);
-  border-color: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-}
+.entry-card:first-child { padding-top: 0; }
+.entry-card:last-child { border-bottom: 0; padding-bottom: 0; }
+.dark .entry-card { border-color: rgba(255, 255, 255, 0.08); }
 
 /* ─── Venue tag chips (color-coded by venue) ─── */
 .tag {
@@ -136,7 +103,6 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   vertical-align: middle;
-  margin-right: 0.5rem;
   white-space: nowrap;
 }
 .tag--ndss     { background: rgba(220, 38, 38, 0.12);  color: #dc2626; }
@@ -249,9 +215,10 @@ section > div > h2::before {
 }
 
 .artistic-font {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 1.375rem;
+  font-weight: 500;
+  font-size: 1.75rem;
   line-height: 1.6;
   color: #e2e8f0;
   text-align: center;
@@ -269,7 +236,7 @@ section > div > h2::before {
   position: absolute;
   top: -0.5rem;
   left: 0.5rem;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: "Playfair Display", serif;
   font-size: 5rem;
   line-height: 1;
   color: rgba(76, 147, 255, 0.18);
@@ -280,7 +247,7 @@ section > div > h2::before {
   position: absolute;
   bottom: -2rem;
   right: 0.75rem;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: "Playfair Display", serif;
   font-size: 5rem;
   line-height: 1;
   color: rgba(76, 147, 255, 0.18);

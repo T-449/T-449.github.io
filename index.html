@@ -71,7 +71,7 @@
     <!-- The hero background is a CSS image, so the browser would otherwise find it late. -->
     <link rel="preload" as="image" href="images/bg_image.webp" type="image/webp" fetchpriority="high" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
       rel="stylesheet"
     />
 
@@ -192,7 +192,7 @@
       </div>
 
       <h1
-        class="mb-3 font-serif z-10 text-5xl font-medium tracking-tight md:text-6xl lg:text-7xl animate-fade"
+        class="mb-3 font-serif z-10 text-4xl font-semibold md:text-5xl lg:text-6xl animate-fade"
       >
         Tushin Mallick
       </h1>
@@ -224,7 +224,7 @@
 
     <section id="about" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-8 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">About Me</h2>
+        <h2 class="mb-8 text-center font-serif text-3xl md:text-4xl font-semibold">About Me</h2>
         <p class="mb-6 leading-relaxed text-base md:text-lg">
           I’m a Computer Science PhD Candidate at Northeastern University,
           Boston, working at the intersection of security and machine learning.
@@ -279,7 +279,7 @@
 
     <section id="research" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-8 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">Research Interests</h2>
+        <h2 class="mb-8 text-center font-serif text-3xl md:text-4xl font-semibold">Research Interests</h2>
 
         <p class="mb-6 leading-relaxed text-base md:text-lg">
           As AI systems grow more autonomous, the security assumptions we’ve long
@@ -309,12 +309,12 @@
 
     <section id="news" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">News &amp; Updates</h2>
+        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-semibold">News &amp; Updates</h2>
 
-        <ul class="space-y-5">
-          <li class="entry-card">
+        <ul>
+          <li class="entry-card md:grid md:grid-cols-[8rem_1fr] md:items-baseline md:gap-x-6">
             <p class="text-xs font-medium tracking-wider uppercase text-base-600">April 2026</p>
-            <p class="mt-1.5 text-base leading-relaxed">
+            <p class="mt-1.5 text-base leading-relaxed md:mt-0">
               Our paper
               <em>“Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms”</em>
               has been accepted to
@@ -322,9 +322,9 @@
             </p>
           </li>
 
-          <li class="entry-card">
+          <li class="entry-card md:grid md:grid-cols-[8rem_1fr] md:items-baseline md:gap-x-6">
             <p class="text-xs font-medium tracking-wider uppercase text-base-600">August 2025</p>
-            <p class="mt-1.5 text-base leading-relaxed">
+            <p class="mt-1.5 text-base leading-relaxed md:mt-0">
               Our paper
               <em>“ACE: A Security Architecture for LLM-Integrated App Systems”</em>
               has been accepted to
@@ -332,9 +332,9 @@
             </p>
           </li>
 
-          <li class="entry-card">
+          <li class="entry-card md:grid md:grid-cols-[8rem_1fr] md:items-baseline md:gap-x-6">
             <p class="text-xs font-medium tracking-wider uppercase text-base-600">April 2025</p>
-            <p class="mt-1.5 text-base leading-relaxed">
+            <p class="mt-1.5 text-base leading-relaxed md:mt-0">
               I&rsquo;ll be joining
               <strong class="text-accent">Cisco</strong> this summer as a
               <em>Research Intern</em>.
@@ -346,21 +346,21 @@
 
     <section id="cv" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">Curriculum Vitae</h2>
+        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-semibold">Curriculum Vitae</h2>
         <div class="mb-12 text-center">
           <a
             href="files/Tushin_CV.pdf"
             target="_blank"
             rel="noopener"
             class="cv-button inline-block rounded-full border border-accent/70 bg-accent/10 px-6 py-2 text-sm font-semibold text-accent hover:bg-accent hover:text-base-50 transition"
-            >View Full CV (PDF)</a
+            >View Full CV</a
           >
         </div>
 
         <div class="grid gap-14 md:grid-cols-2">
           <!-- Education -->
           <div>
-            <h3 class="mb-6 font-serif text-2xl font-medium text-accent">
+            <h3 class="mb-6 font-serif text-2xl font-semibold text-accent">
               Education
             </h3>
             <div class="relative timeline space-y-8">
@@ -410,22 +410,22 @@
 
           <!-- Experience -->
           <div class="pl-6 md:pl-10">
-            <h3 class="mb-6 font-serif text-2xl font-medium text-accent">
+            <h3 class="mb-6 font-serif text-2xl font-semibold text-accent">
               Experience
             </h3>
             <div class="relative timeline space-y-8">
-              <div class="timeline-entry">
-                <h4 class="font-semibold">Research Intern — Cisco</h4>
-                <p class="text-sm italic text-base-600">May 2025 – August 2025</p>
-              </div>
               <div class="timeline-entry">
                 <h4 class="font-semibold">
                   Graduate Research Assistant — Northeastern University
                 </h4>
                 <ul class="text-sm italic text-base-600">
-                  <li>January 2026 – April 2026</li>
+                  <li>January 2026 – Present</li>
                   <li>May 2024 – April 2025</li>
                 </ul>
+              </div>
+              <div class="timeline-entry">
+                <h4 class="font-semibold">Research Intern — Cisco</h4>
+                <p class="text-sm italic text-base-600">May 2025 – August 2025</p>
               </div>
               <div class="timeline-entry">
                 <h4 class="font-semibold">Research Assistant — BUET</h4>
@@ -436,7 +436,7 @@
 
           <!-- Teaching -->
           <div>
-            <h3 class="mb-6 font-serif text-2xl font-medium text-accent">
+            <h3 class="mb-6 font-serif text-2xl font-semibold text-accent">
               Teaching
             </h3>
             <div class="relative timeline space-y-8">
@@ -457,10 +457,14 @@
 
           <!-- Service -->
           <div class="pl-6 md:pl-10">
-            <h3 class="mb-6 font-serif text-2xl font-medium text-accent">
+            <h3 class="mb-6 font-serif text-2xl font-semibold text-accent">
               Service
             </h3>
             <div class="relative timeline space-y-8">
+              <div class="timeline-entry">
+                <h4 class="font-semibold">Reviewer — ACM PQQS 2026</h4>
+                <p class="text-sm italic text-base-600">San Jose, CA</p>
+              </div>
               <div class="timeline-entry">
                 <h4 class="font-semibold">Web Chair — ACM QRSEC 2025</h4>
                 <p class="text-sm italic text-base-600">Taipei, Taiwan</p>
@@ -475,11 +479,11 @@
 
     <section id="publications" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">
+        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-semibold">
           Publications
         </h2>
         <!-- Container where JS will inject each publication entry -->
-        <div id="publications-container" class="space-y-6"></div>
+        <div id="publications-container"></div>
         <!-- Pagination buttons will go here -->
         <div id="publication-pagination" class="mt-8 flex justify-center gap-2 text-sm font-medium text-base-800"></div>
       </div>
@@ -487,23 +491,30 @@
 
     <section id="talks" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">Talks</h2>
+        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-semibold">Talks</h2>
 
-        <ul class="space-y-5">
-          <li class="entry-card">
-            <h4 class="font-semibold leading-snug">
-              <a href="https://www.youtube.com/watch?v=RhLf_C6pvNI" target="_blank" rel="noopener" class="text-accent hover:underline">
-                ACE: A Security Architecture for LLM Integrated App Systems
-              </a>
+        <ul>
+          <li class="entry-card md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-10">
+            <h4 class="font-semibold leading-snug text-base-900 dark:text-base-50">
+              Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms
             </h4>
-            <p class="mt-1 text-sm italic text-base-600">NDSS 2026 — San Diego, CA</p>
+            <p class="mt-1 text-sm italic text-base-600 md:mt-0 md:text-right md:whitespace-nowrap"><span class="md:block">ACM SACMAT 2026</span><span class="md:hidden"> — </span><span class="md:block">Waterloo, ON, Canada</span></p>
           </li>
 
-          <li class="entry-card">
+          <li class="entry-card md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-10">
             <h4 class="font-semibold leading-snug text-base-900 dark:text-base-50">
               Planning as Policy: Securing Agents against Untrusted Tools
             </h4>
-            <p class="mt-1 text-sm italic text-base-600">New England Security Day — UMass Amherst</p>
+            <p class="mt-1 text-sm italic text-base-600 md:mt-0 md:text-right md:whitespace-nowrap"><span class="md:block">New England Security Day</span><span class="md:hidden"> — </span><span class="md:block">UMass Amherst</span></p>
+          </li>
+
+          <li class="entry-card md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-10">
+            <h4 class="font-semibold leading-snug">
+              <a href="https://www.youtube.com/watch?v=RhLf_C6pvNI" target="_blank" rel="noopener" class="text-accent hover:underline">
+                ACE: A Security Architecture for LLM-Integrated App Systems
+              </a>
+            </h4>
+            <p class="mt-1 text-sm italic text-base-600 md:mt-0 md:text-right md:whitespace-nowrap"><span class="md:block">NDSS 2026</span><span class="md:hidden"> — </span><span class="md:block">San Diego, CA</span></p>
           </li>
         </ul>
       </div>
@@ -511,25 +522,25 @@
 
     <section id="exposure" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-4xl px-6">
-        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-medium tracking-tight">Spotlight</h2>
+        <h2 class="mb-12 text-center font-serif text-3xl md:text-4xl font-semibold">Spotlight</h2>
 
-        <ul class="space-y-5">
-          <li class="entry-card">
+        <ul>
+          <li class="entry-card md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-10">
             <h4 class="font-semibold leading-snug">
               <a href="https://www.khoury.northeastern.edu/research_projects/security-of-llm-agents/" target="_blank" rel="noopener" class="text-accent hover:underline">
                 Security of LLM Agents
               </a>
             </h4>
-            <p class="mt-1 text-sm italic text-base-600">Northeastern Khoury College — Sep 2025</p>
+            <p class="mt-1 text-sm italic text-base-600 md:mt-0 md:text-right md:whitespace-nowrap"><span class="md:block">Northeastern Khoury College</span><span class="md:hidden"> — </span><span class="md:block">Sep 2025</span></p>
           </li>
 
-          <li class="entry-card">
+          <li class="entry-card md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-10">
             <h4 class="font-semibold leading-snug">
               <a href="https://outshift.cisco.com/blog/cisco-research-quantum-resistant-security-summit" target="_blank" rel="noopener" class="text-accent hover:underline">
                 Quantum-Resistant Security Summit (Outshift)
               </a>
             </h4>
-            <p class="mt-1 text-sm italic text-base-600">Cisco Research / Outshift — Aug 2025</p>
+            <p class="mt-1 text-sm italic text-base-600 md:mt-0 md:text-right md:whitespace-nowrap"><span class="md:block">Cisco Research / Outshift</span><span class="md:hidden"> — </span><span class="md:block">Aug 2025</span></p>
           </li>
         </ul>
       </div>
@@ -539,7 +550,7 @@
 
     <section id="contact" class="py-16 md:py-20" data-reveal>
       <div class="mx-auto max-w-md px-6 text-center">
-        <h2 class="mb-8 font-serif text-3xl md:text-4xl font-medium tracking-tight">Get&nbsp;in&nbsp;Touch</h2>
+        <h2 class="mb-8 font-serif text-3xl md:text-4xl font-semibold">Get&nbsp;in&nbsp;Touch</h2>
 
         <div class="mb-8 space-y-1 text-base-800">
           <p class="text-xs font-medium uppercase tracking-widest text-base-600">Office</p>
@@ -565,7 +576,7 @@
 
     <section id="hobbies" class="py-16 md:py-20 bg-base-100" data-reveal>
       <div class="mx-auto max-w-6xl px-6 text-center relative">
-        <h2 class="mb-6 font-serif text-3xl md:text-4xl font-medium tracking-tight">Beyond Research</h2>
+        <h2 class="mb-6 font-serif text-3xl md:text-4xl font-semibold">Beyond Research</h2>
 
         <!-- Grid View Button under Heading -->
         <div class="mb-6 flex justify-center">

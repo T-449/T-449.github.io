@@ -17,7 +17,7 @@
 \renewcommand*{\labelitemii}{\strut\textcolor{color1}{\textendash}}
 
 \usepackage[utf8]{inputenc}
-\usepackage[scale=0.85]{geometry}
+\usepackage[scale=0.9]{geometry}
 \usepackage{xcolor}
 \usepackage[unicode]{hyperref}
 \definecolor{linkblue}{HTML}{3366CC}
@@ -36,8 +36,13 @@
 % \dated{right-hand note}{text}: plain line with a grey note on the right.
 \newcommand*{\dated}[2]{\cvitem{}{#2\hfill\hintstyle{#1}}}
 
+% \position{organisation}{location}{dates}{role}
+\newcommand*{\position}[4]{\cvitem[0.4em]{}{\textbf{#1}, #2\hfill\hintstyle{#3}\\\textit{#4}}}
+
+% \pub{url}{title}{venue, year}{authors}
+\newcommand*{\pub}[4]{\cvitem[0.4em]{}{\href{#1}{\textcolor{color1}{#2}}, #3\\#4}}
+
 \name{Tushin}{Mallick}
-\mobile{+1 (617) 251 1710}
 \email{mallick.tu@northeastern.edu}
 \homepage{tushin.net}
 \social[github]{T-449}
@@ -48,6 +53,7 @@
 
 \begin{document}
 \makecvtitle
+\vspace{-2em}
 
 % ----------------------------------------------------------------------
 \section{Education}
@@ -65,51 +71,29 @@
 \cvitem{}{Agentic AI Security \sep Trustworthy AI \sep Post-Quantum Cryptography \sep Network Security}
 
 % ----------------------------------------------------------------------
-\section{Experience}
-\role{Jan 2026 -- Apr 2026 \textperiodcentered{} May 2024 -- Apr 2025}{Graduate Research Assistant}{NDS2 Lab, Northeastern University (Cybersecurity \& Privacy Institute)}{Boston, MA}
+\section{Research Experience}
+\position{NDS2 Lab -- Northeastern University}{Boston, MA}{Jan 2026 -- Present \textperiodcentered{} May 2024 -- Apr 2025}{Graduate Research Assistant}
 \cvitem{}{%
 \begin{itemize}
-  \item \textbf{ACE: A Security Architecture for LLM-Integrated App Systems}
-  \begin{itemize}
-    \item Formulated attack strategies against systems utilising an interleaving planning execution architecture (e.g.\ IsolateGPT).
-    \item Contributed to the design and development of the Abstract Planner and Concrete Planner components.
-    \item Designed and constructed the Executor component, a key enforcement layer of the defense framework.
-    \item Developed and implemented a risk-scoring mechanism for tool evaluation.
-    \item Framework: Langchain
-  \end{itemize}
-  \item \textbf{Quantum Disruption: An SoK of How Post-Quantum Attackers Reshape Blockchain Security}
-  \begin{itemize}
-    \item Surveyed and systematized the cryptographic primitives of seven major blockchain platforms to identify components vulnerable to quantum adversaries.
-    \item Derived theoretical throughput models to quantify the performance impact of replacing classical signatures with ML-DSA-44 across all seven platforms.
-    \item Analyzed the systemic impact of PQ signature adoption across storage, consensus convergence, and miner economics.
-  \end{itemize}
-  \item \textbf{Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms}
-  \begin{itemize}
-    \item Developed ML classification models to distinguish classical vs.\ PQ and cross-library implementations of key exchange and digital signature algorithms.
-    \item Developed a packet-level classification approach for identifying PQ key exchanges in TLS, SSH, QUIC, OpenVPN, and OIDC.
-    \item Designed and integrated classification features into Cisco's open-source QUARTZ tool via dedicated API endpoints.
-    \item Applied the classification pipeline to 1\,M Tranco domains to identify IPs supporting PQ key exchange for TLS.
-  \end{itemize}
+  \item Designing security architectures for agentic and multi-agent systems.
+  \item Integrating post-quantum cryptography into multi-agent systems with provable security guarantees.
+  \item Designing distributed architectures for parallelizable agentic workflows.
+  \item Studying the impact of post-quantum cryptography on blockchains and network protocols.
 \end{itemize}}
 
-\role{May 2025 -- Aug 2025}{Research Intern}{Cisco}{San José, CA}
+\position{Cisco Research -- Cisco Systems}{San Jos\'e, CA}{May 2025 -- Aug 2025}{Research Intern}
 \cvitem{}{%
 \begin{itemize}
-  \item Investigated the feasibility of achieving the security guarantees of PQ protocols using classical schemes.
-  \item \textbf{Study of Post-Quantum Status of Widely Used Protocols}
-  \begin{itemize}
-    \item Surveyed and analyzed the cryptographic foundations and quantum vulnerabilities of nine widely deployed protocols --- TLS, IPsec, BGP, DNSSEC, SSH, QUIC, OpenID Connect, OpenVPN, and Signal.
-    \item Analyzed and catalogued PQC migration efforts, standardization progress, and experimental deployments.
-    \item Identified and compared structural barriers to PQC adoption, distinguishing protocol-level constraints from algorithmic performance bottlenecks.
-    \item Developed cross-protocol insights on the asymmetry between key exchange and authentication migration.
-  \end{itemize}
+  \item Investigated achieving the security guarantees of PQ protocols with classical schemes.
+  \item Surveyed the quantum vulnerabilities and PQC migration status of nine widely deployed protocols, including TLS, IPsec, SSH, QUIC, and Signal.
+  \item Identified structural barriers to PQC adoption, separating protocol-level constraints from algorithmic bottlenecks.
 \end{itemize}}
 
-\role{June 2022 -- June 2023}{Research Assistant}{Bangladesh University of Engineering \& Technology}{Dhaka, Bangladesh}
+\position{Bangladesh University of Engineering \& Technology}{Dhaka, Bangladesh}{June 2022 -- June 2023}{Research Assistant}
 \cvitem{}{%
 \begin{itemize}
-  \item \textbf{\href{https://drive.google.com/file/d/1Swjc1G7wjj6VnwO3XELsknQGtT2CvRaO/view?usp=sharing}{Malware App Identification using System Call Pattern}} --- Detection of malware applications by training deep learning models on sequential system call attributes; generated a random forest classifier.
-  \item \textbf{\href{https://drive.google.com/file/d/1kQaQXqKSESb9hBwxKZ3Jc4aSIbAQ-N7p/view?usp=sharing}{Cloud-Fog Federation}} --- Researched federation between cloud and fog networks addressing authentication and application handover problems.
+  \item Detected malware applications with deep learning models trained on system call sequences.
+  \item Researched cloud--fog federation, addressing third-party authentication and application mobility during handover.
 \end{itemize}}
 
 % ----------------------------------------------------------------------
@@ -124,55 +108,45 @@
 
 % ----------------------------------------------------------------------
 \section{Publications}
-\cvitem{}{\textbf{T.~Mallick}, E.~Rose, M.~Laws, A.~Oprea, C.~Nita-Rotaru,
-  \href{https://arxiv.org/abs/2611.24839}{``Kaer: Security-Aware Replanning for Multi-Agent Systems''} \emph{Preprint, 2026.}}
+\pub{https://arxiv.org/abs/2611.24839}{Kaer: Security-Aware Replanning for Multi-Agent Systems}{preprint, 2026}
+  {\textbf{T.~Mallick}, E.~Rose, M.~Laws, A.~Oprea, and C.~Nita-Rotaru}
 
-\cvitem{}{E.~Rose, \textbf{T.~Mallick}, M.~Laws, C.~Nita-Rotaru, A.~Oprea,
-  \href{https://arxiv.org/abs/2605.15132}{``APWA: A Distributed Architecture for Parallelizable Agentic Workflows''} \emph{Preprint, 2026.}}
+\pub{https://dl.acm.org/doi/10.1145/3750555.3811889}{Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms}{ACM SACMAT, 2026}
+  {\textbf{T.~Mallick}, A.~Kundu, R.~Kompella, and C.~Nita-Rotaru}
 
-\cvitem{}{S.~Avizeh, \textbf{T.~Mallick}, A.~Oprea, C.~Nita-Rotaru, R.~Safavi-Naini,
-  \href{https://arxiv.org/abs/2605.06933}{``MAGIQ: A Post-Quantum Multi-Agentic AI Governance System with Provable Security''} \emph{Preprint, 2026.}}
+\pub{https://arxiv.org/abs/2605.15132}{APWA: A Distributed Architecture for Parallelizable Agentic Workflows}{preprint, 2026}
+  {E.~Rose, \textbf{T.~Mallick}, M.~Laws, C.~Nita-Rotaru, and A.~Oprea}
 
-\cvitem{}{E.~Li, \textbf{T.~Mallick}, E.~Rose, W.~Robertson, A.~Oprea, C.~Nita-Rotaru,
-  \href{https://www.ndss-symposium.org/ndss-paper/ace-a-security-architecture-for-llm-integrated-app-systems/}{``ACE: A Security Architecture for LLM-Integrated App Systems''} \emph{NDSS 2026.}}
+\pub{https://arxiv.org/abs/2605.06933}{MAGIQ: A Post-Quantum Multi-Agentic AI Governance System with Provable Security}{preprint, 2026}
+  {S.~Avizeh, \textbf{T.~Mallick}, A.~Oprea, C.~Nita-Rotaru, and R.~Safavi-Naini}
 
-\cvitem{}{\textbf{T.~Mallick}, M.~Zeldin, M.~Cenk, C.~Nita-Rotaru,
-  \href{https://arxiv.org/abs/2512.13333}{``Quantum Disruption: An SoK of How Post-Quantum Attackers Reshape Blockchain Security and Performance''} \emph{Preprint, 2025.}}
+\pub{https://www.ndss-symposium.org/ndss-paper/ace-a-security-architecture-for-llm-integrated-app-systems/}{ACE: A Security Architecture for LLM-Integrated App Systems}{NDSS, 2026}
+  {E.~Li*, \textbf{T.~Mallick}*, E.~Rose*, W.~Robertson, A.~Oprea, and C.~Nita-Rotaru}
 
-\cvitem{}{\textbf{T.~Mallick}, C.~Nita-Rotaru, A.~Kundu, R.~Kompella,
-  \href{https://arxiv.org/abs/2503.17830}{``Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms''} \emph{ACM SACMAT 2026.}}
+\pub{https://arxiv.org/abs/2512.13333}{Quantum Disruption: An SoK of How Post-Quantum Attackers Reshape Blockchain Security and Performance}{preprint, 2025}
+  {\textbf{T.~Mallick}, M.~Zeldin, M.~Cenk, and C.~Nita-Rotaru}
 
-\cvitem{}{A.~Ali, M.~Islam, \textbf{T.~Mallick}, M.~S.~Islam, S.~Sakib, M.~S.~Hossain, Y.-D.~Lin,
-  \href{https://www.sciencedirect.com/science/article/abs/pii/S0140366424001683}{``3GPP Edge--Fog Federation: Transparent 3rd-Party Authentication and Application Mobility''} \emph{Computer Communications, 2024.}}
+\pub{https://www.sciencedirect.com/science/article/abs/pii/S0140366424001683}{3GPP Edge--Fog Federation: Transparent 3rd-Party Authentication and Application Mobility}{Computer Communications, 2024}
+  {A.~Ali, M.~Islam, \textbf{T.~Mallick}, M.~S.~Islam, S.~Sakib, M.~S.~Hossain, and Y.-D.~Lin}
 
-\cvitem{}{A.~Ali, \textbf{T.~Mallick}, S.~Sakib, M.~S.~Hossain, Y.-D.~Lin,
-  \href{https://ieeexplore.ieee.org/document/9838904}{``Provisioning Fog Services to 3GPP Subscribers: Authentication and Application Mobility''} \emph{IEEE ICC 2022.}}
+\pub{https://ieeexplore.ieee.org/document/9838904}{Provisioning Fog Services to 3GPP Subscribers: Authentication and Application Mobility}{IEEE ICC, 2022}
+  {A.~Ali, \textbf{T.~Mallick}, S.~Sakib, M.~S.~Hossain, and Y.-D.~Lin}
+
+\cvitem{}{\small * Equal contribution.}
 
 % ----------------------------------------------------------------------
 \section{Talks}
+\dated{SACMAT 2026, Waterloo, ON, Canada}{Classifying Implementations of Cryptographic Primitives and Protocols that Use Post-Quantum Algorithms}
 \dated{NESD 2026, UMass Amherst}{Planning as Policy: Securing Agents against Untrusted Tools}
 \dated{NDSS 2026, San Diego, CA}{ACE: A Security Architecture for LLM-Integrated App Systems}
 
 % ----------------------------------------------------------------------
 \section{Service}
+\dated{2026}{Reviewer, ACM PQQS 2026, San Jose, CA}
 \dated{2025}{Web Chair, ACM QRSEC 2025, Taipei, Taiwan}
 
 % ----------------------------------------------------------------------
 \section{Honours}
 \dated{2021--2022}{Dean's List (2 semesters), Bangladesh University of Engineering \& Technology}
-
-% ----------------------------------------------------------------------
-\section{Coursework}
-\cvitem{}{Formal Specification \& Verification \textperiodcentered{} Seminar in Computer Systems \textperiodcentered{} Machine Learning \textperiodcentered{} Foundations of Distributed Systems \textperiodcentered{} Information Visualization Theory \textperiodcentered{} Seminar in Agentic Systems}
-
-% ----------------------------------------------------------------------
-\section{Skills}
-\cvitem{}{%
-\begin{tabular}{@{}l@{\hspace{1em}}l@{}}
-  \textbf{Languages}      & Python, Java, C/C++, PHP, JavaScript, SQL, HTML/CSS \\
-  \textbf{Frameworks}     & TensorFlow, Pandas, NumPy, Scikit-learn \\
-  \textbf{Formal Methods} & NuXmv, TLA$^{+}$, Isabelle, Spin \\
-  \textbf{Tools}          & Linux, Git, Bash/Zsh, \LaTeX, Microsoft Office
-\end{tabular}}
 
 \end{document}
