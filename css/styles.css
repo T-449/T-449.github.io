@@ -285,6 +285,12 @@ section > div > h2::before {
   background-color: #0e1520;
 }
 
+/* Hide alt text while gallery images are still loading */
+#gallery img,
+#modal-img {
+  color: transparent;
+}
+
 /* Modal caption box stays high-contrast */
 .dark #modal-caption,
 .dark #modal-description {

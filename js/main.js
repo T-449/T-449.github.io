@@ -97,6 +97,7 @@ const perPage = () => (isGrid ? 9 : wideMq.matches ? 3 : tabletMq.matches ? 2 : 
 const pageCount = () => Math.ceil(images.length / perPage());
 // Thumbnails are 640px-wide copies of each image (see images/thumbs/).
 const thumbOf = (src) => src.replace("images/", "images/thumbs/");
+const preload = (src) => (new Image().src = src);
 
 function galleryCard(img, index) {
   const title = img.caption.split(" (")[0];
@@ -132,6 +133,9 @@ function renderGallery() {
   } else {
     galleryPager.innerHTML = "";
   }
+
+  const nextStart = start + perPage();
+  images.slice(nextStart, nextStart + perPage()).forEach((img) => preload(thumbOf(img.src)));
 }
 
 function moveCarousel(step) {
@@ -198,6 +202,8 @@ function showImage(index) {
   modalImg.alt = image.alt || image.caption || "";
   modalCaption.textContent = image.caption || "";
   modalDescription.textContent = image.description || "";
+  preload(images[(modalIndex + 1) % images.length].src);
+  preload(images[(modalIndex - 1 + images.length) % images.length].src);
 }
 
 function closeModal() {
@@ -205,6 +211,11 @@ function closeModal() {
   document.body.style.overflow = "";
   lastFocused?.focus();
 }
+
+// Start fetching the full image on hover so the lightbox opens without a wait.
+gallery.addEventListener("pointerover", (e) => {
+  if (e.target.tagName === "IMG") preload(images[e.target.dataset.index].src);
+});
 
 gallery.addEventListener("click", (e) => {
   if (e.target.tagName !== "IMG") return;
