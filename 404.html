@@ -6,6 +6,12 @@
     <title>404 — Tushin Mallick</title>
     <link rel="icon" href="/images/omega.png" type="image/png" />
     <meta name="robots" content="noindex" />
+    <script>
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved) document.documentElement.classList.add(saved);
+      } catch (e) {}
+    </script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Playfair+Display:wght@600&display=swap"
       rel="stylesheet"
@@ -23,8 +29,9 @@
         color: #0e1520;
       }
       @media (prefers-color-scheme: dark) {
-        html, body { background: #0e1520; color: #fcfcfa; }
+        html:not(.light), html:not(.light) body { background: #0e1520; color: #fcfcfa; }
       }
+      html.dark, html.dark body { background: #0e1520; color: #fcfcfa; }
       main {
         min-height: 100vh;
         display: flex;

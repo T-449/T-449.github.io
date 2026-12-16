@@ -3,19 +3,12 @@
    ============================================================ */
 
 /* ─── Hero background ─── */
-/* Hero: bg image stays anchored to viewport while clipped to the hero box.
-   - Use a position:fixed pseudo-element so the image holds its position on
-     scroll (works in browsers where `background-attachment: fixed` is flaky).
-   - `clip-path: inset(0)` on the hero forces the fixed pseudo to be clipped to
-     the hero's box so the image doesn't leak into other sections below. */
 .hero-bg {
-  background: transparent;
   isolation: isolate;
-  clip-path: inset(0);
 }
 .hero-bg::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   background-image: radial-gradient(circle at 20% 20%, rgba(76, 147, 255, 0.12) 0%, transparent 50%),
@@ -42,12 +35,6 @@
   background: #4c93ff;
   color: #fcfcfa;
   box-shadow: 0 8px 24px rgba(76, 147, 255, 0.5);
-  transform: scale(1.04);
-}
-.posh-button-ghost { transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1); }
-.posh-button-ghost:hover {
-  background: rgba(252, 252, 250, 0.12);
-  border-color: rgba(252, 252, 250, 0.6);
   transform: scale(1.04);
 }
 
@@ -154,11 +141,7 @@
   border-color: #7ab0ff;
 }
 
-/* ─── Hover lift, scoped to body content (not nav/footer icons) ─── */
-.hover-lift { transition: transform 0.25s ease; }
-.hover-lift:hover { transform: translateY(-2px); }
-
-main a, section a {
+section a {
   transition: transform 0.25s ease, color 0.2s ease;
 }
 
@@ -218,12 +201,14 @@ section > div > h2::before {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-weight: 500;
-  font-size: 1.75rem;
-  line-height: 1.6;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: #e2e8f0;
   text-align: center;
-  padding: 0 2rem;
   max-width: 48rem;
+}
+@media (min-width: 768px) {
+  .artistic-font { font-size: 1.75rem; line-height: 1.6; padding: 0 2rem; }
 }
 
 /* ─── Quote section: typographic quotation marks ─── */

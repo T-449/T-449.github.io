@@ -35,26 +35,26 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
 
 // ────────────── Scroll-spy: highlight nav link for the section in view ──────────────
+// The current section is the last one whose top has passed a third of the way down
+// the screen; at the very bottom of the page it is the last section.
 const spyLinks = document.querySelectorAll('nav .nav-link[href^="#"]');
-const spyObserver = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((e) => e.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    spyLinks.forEach((link) =>
-      link.classList.toggle("is-active", link.getAttribute("href") === "#" + visible.target.id)
-    );
-  },
-  { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+const spySections = [...new Set(Array.from(spyLinks, (a) => a.getAttribute("href")))].map((href) =>
+  document.querySelector(href)
 );
-new Set(Array.from(spyLinks, (a) => a.getAttribute("href"))).forEach((href) => {
-  const target = document.querySelector(href);
-  if (target) spyObserver.observe(target);
-});
+
+function updateSpy() {
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const current = atBottom
+    ? spySections.at(-1)
+    : spySections.findLast((s) => s.getBoundingClientRect().top <= innerHeight / 3);
+  spyLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === "#" + current?.id));
+}
+addEventListener("scroll", updateSpy, { passive: true });
+updateSpy();
 
 // ────────────── Pagination (shared by gallery grid and publications) ──────────────
 // `current` is 0-based; `onSelect` receives the chosen page index.
+// The pager sits right after the list it controls.
 function renderPager(container, current, total, onSelect) {
   container.innerHTML = "";
   if (total <= 1) return;
@@ -67,7 +67,11 @@ function renderPager(container, current, total, onSelect) {
       (active ? " is-active" : "") +
       (disabled ? " opacity-40 cursor-not-allowed" : "");
     btn.disabled = disabled;
-    btn.addEventListener("click", () => onSelect(page));
+    btn.addEventListener("click", () => {
+      onSelect(page);
+      const list = container.previousElementSibling;
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: "start" });
+    });
     container.appendChild(btn);
   };
 
@@ -95,18 +99,22 @@ const wideMq = matchMedia("(min-width: 1100px)");
 const tabletMq = matchMedia("(min-width: 640px)");
 const perPage = () => (isGrid ? 9 : wideMq.matches ? 3 : tabletMq.matches ? 2 : 1);
 const pageCount = () => Math.ceil(images.length / perPage());
-// Thumbnails are 640px-wide copies of each image (see images/thumbs/).
+// Thumbnails are 640px-wide copies (images/thumbs/); phones get 1200px copies (images/medium/) in the lightbox.
 const thumbOf = (src) => src.replace("images/", "images/thumbs/");
+const phoneMq = matchMedia("(max-width: 767px)");
+const largeOf = (src) => (phoneMq.matches ? src.replace("images/", "images/medium/") : src);
 const preload = (src) => (new Image().src = src);
+const noHoverMq = matchMedia("(hover: none)");
 
 function galleryCard(img, index) {
   const title = img.caption.split(" (")[0];
   const meta = img.caption.match(/\((.*?)\)/)?.[1] || "";
   return `
     <div class="flex flex-col items-center w-64 sm:w-80 gap-2">
-      <img src="${thumbOf(img.src)}" alt="${img.alt}" data-index="${index}"
-           width="320" height="256" loading="lazy" decoding="async"
-           class="h-52 sm:h-64 w-full rounded-2xl object-cover shadow hover:scale-[1.03] transition cursor-zoom-in bg-base-100/40" />
+      <button type="button" data-index="${index}" class="w-full rounded-2xl cursor-zoom-in">
+        <img src="${thumbOf(img.src)}" alt="${img.alt}" width="320" height="256" loading="lazy" decoding="async"
+             class="h-52 sm:h-64 w-full rounded-2xl object-cover shadow hover:scale-[1.03] transition bg-base-100/40" />
+      </button>
       <div class="text-center">
         <p class="text-lg font-serif italic text-base-800 dark:text-base-50">${title}</p>
         <p class="text-sm text-gray-500 italic">${meta}</p>
@@ -136,6 +144,8 @@ function renderGallery() {
 
   const nextStart = start + perPage();
   images.slice(nextStart, nextStart + perPage()).forEach((img) => preload(thumbOf(img.src)));
+  // Touch screens have no hover, so fetch the visible carousel cards' lightbox images up front.
+  if (noHoverMq.matches && !isGrid) images.slice(start, nextStart).forEach((img) => preload(largeOf(img.src)));
 }
 
 function moveCarousel(step) {
@@ -154,19 +164,32 @@ for (const mq of [wideMq, tabletMq]) {
 
 scrollLeftBtn.addEventListener("click", () => moveCarousel(-1));
 scrollRightBtn.addEventListener("click", () => moveCarousel(1));
-document.getElementById("toggle-grid").addEventListener("click", () => {
+document.getElementById("toggle-grid").addEventListener("click", (e) => {
   isGrid = !isGrid;
+  e.currentTarget.setAttribute("aria-pressed", String(isGrid));
   galleryPage = 0;
   renderGallery();
 });
 
-// Swipe on touch screens (50px threshold avoids triggering on taps).
-let touchStartX = 0;
-gallery.addEventListener("touchstart", (e) => (touchStartX = e.changedTouches[0].screenX), { passive: true });
-gallery.addEventListener("touchend", (e) => {
-  const deltaX = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(deltaX) > 50) moveCarousel(deltaX > 0 ? -1 : 1);
-});
+// Calls onSwipe(1) for a swipe left (next) and onSwipe(-1) for a swipe right.
+// Only one-finger swipes that are mostly horizontal and at least 50px count,
+// so taps, vertical scrolling and pinch-zoom are left alone.
+function addSwipe(el, onSwipe) {
+  let start = null;
+  el.addEventListener("touchstart", (e) => {
+    start = e.touches.length === 1 ? { x: e.touches[0].screenX, y: e.touches[0].screenY } : null;
+  }, { passive: true });
+  el.addEventListener("touchcancel", () => (start = null));
+  el.addEventListener("touchend", (e) => {
+    if (!start || e.touches.length) return;
+    const dx = e.changedTouches[0].screenX - start.x;
+    const dy = e.changedTouches[0].screenY - start.y;
+    start = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) onSwipe(dx > 0 ? -1 : 1);
+  });
+}
+
+addSwipe(gallery, moveCarousel);
 
 fetch("includes/gallery.json")
   .then((res) => {
@@ -198,12 +221,12 @@ let lastFocused = null;
 function showImage(index) {
   modalIndex = (index + images.length) % images.length;
   const image = images[modalIndex];
-  modalImg.src = image.src;
+  modalImg.src = largeOf(image.src);
   modalImg.alt = image.alt || image.caption || "";
   modalCaption.textContent = image.caption || "";
   modalDescription.textContent = image.description || "";
-  preload(images[(modalIndex + 1) % images.length].src);
-  preload(images[(modalIndex - 1 + images.length) % images.length].src);
+  preload(largeOf(images[(modalIndex + 1) % images.length].src));
+  preload(largeOf(images[(modalIndex - 1 + images.length) % images.length].src));
 }
 
 function closeModal() {
@@ -214,16 +237,18 @@ function closeModal() {
 
 // Start fetching the full image on hover so the lightbox opens without a wait.
 gallery.addEventListener("pointerover", (e) => {
-  if (e.target.tagName === "IMG") preload(images[e.target.dataset.index].src);
+  const card = e.target.closest("[data-index]");
+  if (card) preload(largeOf(images[card.dataset.index].src));
 });
 
 gallery.addEventListener("click", (e) => {
-  if (e.target.tagName !== "IMG") return;
-  lastFocused = document.activeElement;
-  showImage(Number(e.target.dataset.index));
+  const card = e.target.closest("[data-index]");
+  if (!card) return;
+  lastFocused = card;
+  showImage(Number(card.dataset.index));
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
-  modalClose.focus();
+  modal.focus();
 });
 
 modalClose.addEventListener("click", closeModal);
@@ -231,6 +256,7 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) closeModal();
 });
 modalPrev.addEventListener("click", () => showImage(modalIndex - 1));
+addSwipe(modal, (step) => showImage(modalIndex + step));
 modalNext.addEventListener("click", () => showImage(modalIndex + 1));
 
 // Keyboard nav + focus trap while the lightbox is open.
