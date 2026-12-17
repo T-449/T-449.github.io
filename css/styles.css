@@ -86,18 +86,18 @@
   align-items: center;
   border-radius: 9999px;
   padding: 0.15rem 0.65rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   vertical-align: middle;
   white-space: nowrap;
 }
-.tag--ndss     { background: rgba(220, 38, 38, 0.12);  color: #dc2626; }
-.tag--sacmat   { background: rgba(76, 147, 255, 0.14); color: #4c93ff; }
-.tag--arxiv    { background: rgba(217, 119, 6, 0.14);  color: #d97706; }
-.tag--icc      { background: rgba(16, 185, 129, 0.14); color: #059669; }
-.tag--journal  { background: rgba(139, 92, 246, 0.14); color: #8b5cf6; }
-.tag--default  { background: rgba(76, 147, 255, 0.14); color: #4c93ff; }
+.tag--ndss     { background: rgba(220, 38, 38, 0.12);  color: #b91c1c; }
+.tag--sacmat   { background: rgba(76, 147, 255, 0.14); color: #1d4ed8; }
+.tag--arxiv    { background: rgba(217, 119, 6, 0.14);  color: #92400e; }
+.tag--icc      { background: rgba(16, 185, 129, 0.14); color: #047857; }
+.tag--journal  { background: rgba(139, 92, 246, 0.14); color: #6d28d9; }
+.tag--default  { background: rgba(76, 147, 255, 0.14); color: #1d4ed8; }
 .dark .tag--ndss    { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
 .dark .tag--sacmat  { background: rgba(122, 176, 255, 0.20); color: #a8c9ff; }
 .dark .tag--arxiv   { background: rgba(252, 211, 77, 0.20); color: #fcd34d; }
@@ -114,14 +114,14 @@
   cursor: pointer;
 }
 .pagination-btn:hover:not(.is-active):not(.cursor-not-allowed):not(.cursor-default) {
-  background: #4c93ff;
+  background: #2563eb;
   color: #fcfcfa;
-  border-color: #4c93ff;
+  border-color: #2563eb;
 }
 .pagination-btn.is-active {
-  background: #4c93ff;
+  background: #2563eb;
   color: #fcfcfa;
-  border-color: #4c93ff;
+  border-color: #2563eb;
   box-shadow: 0 4px 12px -4px rgba(76, 147, 255, 0.5);
 }
 .dark .pagination-btn {
@@ -191,7 +191,7 @@ section > div > h2::before {
   transform: scaleX(1);
 }
 .nav-link.is-active {
-  color: #4c93ff;
+  color: #2563eb;
 }
 .dark .nav-link.is-active {
   color: #a8c9ff;
@@ -240,6 +240,12 @@ section > div > h2::before {
 }
 .dark .quote-card::before,
 .dark .quote-card::after { color: rgba(168, 201, 255, 0.22); }
+
+/* Light mode: the accent blue is too pale for text, so text uses a deeper shade.
+   :where() keeps specificity low so hover colours still win. */
+:where(html:not(.dark)) .text-accent {
+  color: #2563eb;
+}
 
 /* ─── Focus visibility ─── */
 :focus-visible {
@@ -418,6 +424,35 @@ nav {
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Entries inside a section follow it in, one after another. */
+.js [data-reveal] :is(.entry-card, .timeline-entry) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.js [data-reveal].is-visible :is(.entry-card, .timeline-entry) {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal].is-visible :is(.entry-card, .timeline-entry):nth-child(2) { transition-delay: 0.1s; }
+.js [data-reveal].is-visible :is(.entry-card, .timeline-entry):nth-child(3) { transition-delay: 0.2s; }
+.js [data-reveal].is-visible :is(.entry-card, .timeline-entry):nth-child(n + 4) { transition-delay: 0.3s; }
+
+/* New gallery and publication pages fade in. */
+#gallery > div,
+#publications-container > div {
+  animation: page-in 0.45s ease-out backwards;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Hero scroll hint */
+.scroll-cue svg { animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue {
+  50% { transform: translateY(5px); }
 }
 
 /* ─── Respect prefers-reduced-motion globally ─── */

@@ -88,14 +88,14 @@
 
             <!-- Left: Dark Mode Toggle -->
             <div class="flex items-center">
-                <button id="modeToggle" class="icon-btn mr-4" aria-label="Toggle Dark Mode" aria-pressed="false">
+                <button id="modeToggle" class="icon-btn -m-2.5 p-2.5" aria-label="Toggle Dark Mode" aria-pressed="false">
                 <svg id="modeIcon" class="icon h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"></svg>
                 </button>
             </div>
 
             <!-- Mobile menu button -->
             <div class="lg:hidden">
-              <button id="menu-toggle" class="text-base-900 dark:text-base-50 focus:outline-none" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <button id="menu-toggle" class="-m-2 p-2 text-base-900 dark:text-base-50" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
                 <svg class="icon h-6 w-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
               </button>
             </div>
@@ -174,7 +174,7 @@
         </div>
     </nav>
 
-    <header class="hero-bg relative flex min-h-screen flex-col items-center justify-center px-6 text-center text-base-50">
+    <header class="hero-bg relative flex min-h-screen flex-col items-center justify-center px-6 pt-20 pb-16 text-center text-base-50">
       <div class="relative">
         <div class="absolute inset-0 rounded-full bg-accent/30 blur-2xl"></div>
         <picture>
@@ -186,7 +186,7 @@
             alt="Portrait of Tushin Mallick"
             fetchpriority="high"
             decoding="async"
-            class="relative z-10 mb-6 h-48 w-48 rounded-full border-4 border-accent/60 object-cover shadow-lg md:h-56 md:w-56 profile-hover"
+            class="relative z-10 mb-6 h-48 w-48 rounded-full border-4 border-accent/60 object-cover shadow-lg md:h-56 md:w-56 [@media(max-height:500px)]:mb-4 [@media(max-height:500px)]:h-28 [@media(max-height:500px)]:w-28 profile-hover"
           />
         </picture>
       </div>
@@ -209,6 +209,10 @@
           EXPLORE MY WORK
         </a>
       </div>
+
+      <a href="#about" aria-label="Scroll to About" class="scroll-cue absolute bottom-6 left-1/2 z-10 -translate-x-1/2 p-2 text-base-50/60 transition hover:text-base-50 [@media(max-height:600px)]:hidden">
+        <svg class="icon h-6 w-6" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </a>
     </header>
 
     <section class="pt-20 pb-8 animate-fade">
@@ -587,17 +591,18 @@
           </button>
         </div>
 
-        <!-- Carousel controls: button position matches its id. -->
-        <button id="scroll-left" aria-label="Previous images" class="inline-flex items-center justify-center round-btn absolute left-0 top-1/2 -translate-y-1/2">
-          <svg class="icon h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-        </button>
+        <!-- Carousel: arrows are vertically centred on the photos (half the photo height). -->
+        <div class="relative mt-8">
+          <button id="scroll-left" aria-label="Previous images" class="inline-flex items-center justify-center round-btn absolute -left-2 top-[104px] z-10 -translate-y-1/2 sm:left-0 sm:top-[128px]">
+            <svg class="icon h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
 
-        <button id="scroll-right" aria-label="Next images" class="inline-flex items-center justify-center round-btn absolute right-0 top-1/2 -translate-y-1/2">
-          <svg class="icon h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-        </button>
+          <button id="scroll-right" aria-label="Next images" class="inline-flex items-center justify-center round-btn absolute -right-2 top-[104px] z-10 -translate-y-1/2 sm:right-0 sm:top-[128px]">
+            <svg class="icon h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
 
-        <!-- Gallery Container -->
-        <div id="gallery" class="flex overflow-x-scroll gap-6 mt-8 scroll-smooth pb-4"></div>
+          <div id="gallery"></div>
+        </div>
 
         <!-- Pagination Controls (for grid view) -->
         <div id="pagination" class="mt-8 flex justify-center gap-2 text-sm font-medium text-base-800"></div>
@@ -607,7 +612,7 @@
     <!-- Image Modal (lightbox) -->
     <div
       id="image-modal"
-      class="fixed inset-0 z-[60] hidden focus:outline-none overflow-y-auto overscroll-contain bg-black bg-opacity-80 flex flex-col items-center px-4 py-20 md:p-4"
+      class="fixed inset-0 z-[60] hidden focus:outline-none overflow-y-auto overscroll-contain bg-black/90 flex flex-col items-center px-4 py-20 md:p-4 [@media(max-height:500px)]:py-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-caption"
@@ -623,7 +628,7 @@
         id="modal-img"
         src=""
         alt="Enlarged Image"
-        class="mt-auto max-h-[60vh] max-w-[90vw] rounded-lg shadow-xl md:max-h-[70vh]"
+        class="mt-auto max-h-[60vh] max-w-[90vw] rounded-lg shadow-xl md:max-h-[70vh] [@media(max-height:500px)]:max-h-[80vh] [@media(max-height:500px)]:max-w-[70vw]"
       />
 
       <!-- Caption + Description -->

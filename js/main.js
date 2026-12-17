@@ -86,18 +86,20 @@ const galleryPager = document.getElementById("pagination");
 const scrollLeftBtn = document.getElementById("scroll-left");
 const scrollRightBtn = document.getElementById("scroll-right");
 
-const CAROUSEL_CLASSES = "flex flex-nowrap gap-6 mt-8 px-4 justify-center overflow-hidden";
+// On phones the side padding keeps the photo clear of the arrows.
+const CAROUSEL_CLASSES = "flex flex-nowrap gap-6 px-12 sm:px-14 justify-center overflow-hidden";
 const GRID_CLASSES =
-  "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-8 px-4 justify-center";
+  "grid grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-3 gap-6 px-4 justify-items-center";
 
 let images = [];
 let isGrid = false;
 let galleryPage = 0;
 
 // Carousel shows 1 card on phones, 2 on tablets, 3 on wide screens.
+// The grid has 3 columns on wide screens (9 per page), otherwise 8 per page so rows stay full.
 const wideMq = matchMedia("(min-width: 1100px)");
 const tabletMq = matchMedia("(min-width: 640px)");
-const perPage = () => (isGrid ? 9 : wideMq.matches ? 3 : tabletMq.matches ? 2 : 1);
+const perPage = () => (isGrid ? (wideMq.matches ? 9 : 8) : wideMq.matches ? 3 : tabletMq.matches ? 2 : 1);
 const pageCount = () => Math.ceil(images.length / perPage());
 // Thumbnails are 640px-wide copies (images/thumbs/); phones get 1200px copies (images/medium/) in the lightbox.
 const thumbOf = (src) => src.replace("images/", "images/thumbs/");
@@ -110,14 +112,14 @@ function galleryCard(img, index) {
   const title = img.caption.split(" (")[0];
   const meta = img.caption.match(/\((.*?)\)/)?.[1] || "";
   return `
-    <div class="flex flex-col items-center w-64 sm:w-80 gap-2">
+    <div class="flex flex-col items-center w-64 sm:w-80 max-w-full gap-2">
       <button type="button" data-index="${index}" class="w-full rounded-2xl cursor-zoom-in">
         <img src="${thumbOf(img.src)}" alt="${img.alt}" width="320" height="256" loading="lazy" decoding="async"
              class="h-52 sm:h-64 w-full rounded-2xl object-cover shadow hover:scale-[1.03] transition bg-base-100/40" />
       </button>
       <div class="text-center">
         <p class="text-lg font-serif italic text-base-800 dark:text-base-50">${title}</p>
-        <p class="text-sm text-gray-500 italic">${meta}</p>
+        <p class="text-sm text-base-600 italic">${meta}</p>
       </div>
     </div>`;
 }
@@ -218,8 +220,13 @@ const modalClose = document.getElementById("close-modal");
 let modalIndex = 0;
 let lastFocused = null;
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 function showImage(index) {
   modalIndex = (index + images.length) % images.length;
+  if (!reducedMotion.matches) {
+    for (const el of [modalImg, modalCaption.parentElement]) el.animate({ opacity: [0, 1] }, { duration: 350, easing: "ease-out" });
+  }
   const image = images[modalIndex];
   modalImg.src = largeOf(image.src);
   modalImg.alt = image.alt || image.caption || "";
@@ -311,7 +318,7 @@ function renderPublications(page) {
         <div class="mt-3 flex items-center gap-2 md:mt-0.5 md:flex-col md:items-end">
           <span class="tag ${tagClass(pub.tag)}">${pub.tag}</span>
           ${pub.pdf ? `<a href="${pub.pdf}" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-1 rounded-full border border-accent/70 bg-accent/10 px-3 py-0.5 text-xs font-semibold text-accent hover:bg-accent hover:text-base-50 transition">
+             class="inline-flex items-center gap-1 rounded-full border border-accent/70 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-base-50 transition">
             <svg class="icon h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
             PDF
           </a>` : ""}
