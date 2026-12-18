@@ -291,6 +291,18 @@ section > div > h2::before {
 /* Whatever shows past the page edges (overscroll, behind mobile browser bars) matches the footer. */
 html {
   background-color: #0e1520;
+  scroll-padding-top: 4rem;
+}
+
+/* iOS Safari can place the fixed nav just below the status bar and show the page in the strip
+   above it. Extending the nav's background upward fills that strip; elsewhere it is off-screen. */
+nav::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 100vh;
+  background: inherit;
 }
 
 /* Footer made-with line lift */
