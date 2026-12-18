@@ -62,6 +62,7 @@
         const saved = localStorage.getItem("theme");
         const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#0e1520" : "#fcfcfa";
       } catch (e) {}
       document.documentElement.classList.add("js");
     </script>
@@ -83,7 +84,7 @@
   <body
     class="bg-base-50 text-base-900 antialiased selection:bg-accent selection:text-base-50 dark:bg-base-900 dark:text-base-50"
   >
-    <nav class="fixed inset-x-0 top-0 z-50 bg-white/70 dark:bg-base-900/70 dark:text-base-50 backdrop-blur supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:dark:bg-base-900/50 shadow-sm animate-fade">
+    <nav class="fixed inset-x-0 top-0 z-50 bg-base-50 dark:bg-base-900 dark:text-base-50 shadow-sm">
         <div class="mx-auto max-w-7xl flex items-center justify-between px-4 py-2">
 
             <!-- Left: Dark Mode Toggle -->
@@ -653,16 +654,16 @@
       </button>
     </div>
 
-    <footer class="bg-gradient-to-t from-base-900 to-base-900/85 py-5 text-center text-base text-base-50 animate-fade">
+    <footer class="bg-base-900 py-3 text-center text-sm leading-6 text-base-50">
       <div class="mx-auto max-w-4xl px-6">
-        <div>© <span id="year"></span> Tushin Mallick.</div>
-        <div class="mt-1 footer-secondary text-sm">
+        © <span id="year"></span> Tushin Mallick.
+        <span class="footer-secondary block sm:ml-1.5 sm:inline">
           Made with
           <svg class="icon inline-block h-4 w-4 -mt-0.5 text-rose-300" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" /></svg>
           and
           <svg class="icon inline-block h-4 w-4 -mt-0.5 text-amber-200" viewBox="0 0 24 24" role="img" aria-label="coffee"><path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /></svg>
           in Boston.
-        </div>
+        </span>
       </div>
     </footer>
 

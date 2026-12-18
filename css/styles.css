@@ -288,6 +288,11 @@ section > div > h2::before {
   color: #fcfcfa;
 }
 
+/* Whatever shows past the page edges (overscroll, behind mobile browser bars) matches the footer. */
+html {
+  background-color: #0e1520;
+}
+
 /* Footer made-with line lift */
 footer .footer-secondary {
   color: #cbd5e1;

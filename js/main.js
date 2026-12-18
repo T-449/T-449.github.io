@@ -4,6 +4,7 @@ const root = document.documentElement;
 // The initial theme is applied by the inline script in <head>.
 const modeToggle = document.getElementById("modeToggle");
 const modeIcon = document.getElementById("modeIcon");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const SUN_ICON =
   '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
 const MOON_ICON = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
@@ -12,6 +13,7 @@ function renderModeIcon() {
   const dark = root.classList.contains("dark");
   modeToggle.setAttribute("aria-pressed", String(dark));
   modeIcon.innerHTML = dark ? SUN_ICON : MOON_ICON;
+  themeColor.content = dark ? "#0e1520" : "#fcfcfa";
 }
 
 modeToggle.addEventListener("click", () => {
